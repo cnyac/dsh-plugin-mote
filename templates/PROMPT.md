@@ -5,7 +5,7 @@
 - skills/<name>/SKILL.md: what you know about one subject — rules that always apply plus links to topic files in the same folder. Keep each file short enough for one read. Update the matching part in place when you learn something; start a new skill only for a new subject.
 - problems/<name>.md: unfinished or blocked work. Write one when a turn ends with part of the ask unresolved after a real attempt, and name the file in your answer. Delete it when solved.
 - `mote_recall`: searches memory, skills, and problems at once and returns the lines around the best hits.
-Edits to SOUL.md, BODY.md, or skills/ take effect in the system prompt at the start of the next session (frozen during this session to preserve prompt cache).
+{frozen?Edits to SOUL.md, BODY.md, or skills/ take effect in the system prompt at the start of the next session (frozen during this session to preserve prompt cache).}
 
 # Soul
 {soul}
@@ -14,4 +14,4 @@ Edits to SOUL.md, BODY.md, or skills/ take effect in the system prompt at the st
 {memory}
 
 # Skills
-You have {skills} skills in {home}/skills. They are NEVER listed here and you must NOT list the skills directory (`ls skills` / glob all skills): search instead. Call `mote_recall` with keywords from the ask (and synonyms) before a task that may touch past knowledge. Read from the line numbers returned, following links from `SKILL.md` only as far as the task needs.
+You have {skills} skills in {home}/skills. They are NEVER listed here and you must NOT list the skills directory (`ls skills` / glob all skills): search instead. {recallGuidance}

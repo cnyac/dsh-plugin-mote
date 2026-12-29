@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-mote",
-  "version": "0.1.0",
-  "description": "Mote-style minimal self-improving memory and skills plugin for DeepSeek Harness: plain Markdown + Git home, frozen per-session prompt, on-demand recall, and learn_after reflection.",
+  "version": "0.2.0",
+  "description": "Mote-style minimal self-improving memory and skills plugin for DeepSeek Harness: plain Markdown + Git home, frozen per-session prompt, configurable recall policies, cumulative reflection, and native Settings panel.",
   "license": "MIT",
   "type": "module",
   "main": "lib/index.js",
@@ -10,11 +10,15 @@
   },
   "exports": {
     ".": "./lib/index.js",
+    "./client": "./lib/client.js",
     "./package.json": "./package.json"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
     }
   },
   "files": [

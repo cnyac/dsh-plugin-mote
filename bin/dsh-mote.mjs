@@ -64,6 +64,7 @@ switch (command) {
     console.log(`BODY.md:    ${st.bodyChars} chars (prompt budget: ${st.bodyInPrompt}, overflow: ${st.bodyTruncatedChars})`)
     console.log(`Skills:     ${st.skillsCount}`)
     console.log(`Problems:   ${st.problemsCount}`)
+    console.log(`Tool calls: ${st.globalToolCalls} (global persisted)`)
     if (st.recentCommits.length > 0) {
       console.log('Recent commits:')
       for (const line of st.recentCommits) console.log(`  ${line}`)

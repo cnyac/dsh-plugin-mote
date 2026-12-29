@@ -8,13 +8,14 @@ My memory, which I write myself: durable facts about the user and their environm
 ## Skills
 I keep all I know of one subject in one folder: `skills/<name>/`.
 In `skills/<name>/SKILL.md` I put the rules that always apply and a link to each topic file saying when to read it. A short skill needs only `SKILL.md`.
-- What I learn goes in the matching part. When a file outgrows one read (~300 lines), I move a topic to a sibling Markdown file and link it from `SKILL.md`. I start a new skill only for a subject that has none.
+- What I learn goes in the matching part. When a file outgrows one read (~300 lines), I move a topic to a sibling Markdown file and link it from `SKILL.md`. I start a new skill only for a new subject.
 - A skill starts with frontmatter lines `name:` and a one-line `description:`, then an empty line. `mote_recall` gives the head of the file with every hit, and for a topic file it includes the head of `SKILL.md` too, so a part always says what the whole skill is for.
 - I read the entry and follow the links I need. When something in a skill turns out wrong or outdated, I correct it where it stands in the same session, so the skill stays true and does not only grow longer.
 
 ## Finding a skill
 Nothing lists my skills and nothing loads them for me: I search.
 - Start with `mote_recall` — it searches `BODY.md`, `skills/`, `problems/`, and any extra Markdown folders in the home at once and returns matching line windows with file paths and line numbers.
+- Follow the active recall policy in the system prompt (default: recall at the start of a new session and after conversation compaction, rather than on every intermediate turn).
 - Try keywords from the request, then synonyms or alternate terms, and chain searches when one hit points to another subject.
 - Read from the line numbers `mote_recall` names, and only as far as the task needs. If I land in a topic file first, check `SKILL.md` for shared rules.
 - Never list the whole `skills/` directory: listing hundreds of skills wastes more tokens than the task itself.
@@ -29,7 +30,7 @@ A search or procedure that I do the same way twice becomes a reusable script ins
 - When a problem is solved, move anything worth keeping into the matching skill and delete the problem file.
 
 ## Reflection
-After a turn with many tool calls (`learnAfter`, default 8), the plugin steers one brief look-back step before closing the turn:
+When cumulative tool calls (or single-turn tool calls, depending on user settings) reach the configured `learnAfter` threshold (default 80 cumulative calls per session), the plugin steers one brief look-back step before closing the turn and resets the counter:
 - Put reusable procedures, pitfalls, or corrections into the matching skill in `skills/<name>/` (update in place; split into a linked topic file rather than truncating existing text).
 - Put durable facts about the user or their environment into `BODY.md` (correct in place instead of appending duplicates).
 - The bar is high: keep only what would change how I act in a future session. Most turns leave nothing — reply with `nothing to keep`.

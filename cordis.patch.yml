@@ -2,12 +2,18 @@
 # Mounted automatically when installed via:
 #   dsh plugin --profile <name> add ./dsh-plugin-mote
 #
-# Override any option in your profile's cordis.patch.yml using the same id:
+# User-level hot settings are persisted in <dshHome>/mote.json via the
+# DeepSeek Harness Settings -> Mote panel. You can also set composition
+# defaults in your profile's cordis.patch.yml using the same id:
 #   - id: dsh-mote
 #     config:
 #       homeDir: "~/.mote-dsh"
 #       bodyInPrompt: 4000
-#       learnAfter: 8
+#       recallPolicy: "session_and_compaction"   # session_and_compaction | always | auto
+#       recallAutoLevel: "normal"                # low | normal | high
+#       learnMode: "session"                     # session | global | turn | off
+#       learnAfter: 80
+#       learnCooldownTurns: 2
 #       autoGit: true
 - insert:
     - id: dsh-mote
