@@ -37,16 +37,22 @@
 
 ## 安装到 DeepSeek Harness
 
-### 方式一：从 GitHub 直接安装
+### 方式一：从 npm 直接安装（推荐，支持 DSH 自动检测版本更新）
 
 ```sh
 # 替换 <your-profile>（如 desktop 或 web）
+dsh plugin --profile <your-profile> add dsh-plugin-mote
+```
+
+> 桌面版用户注意：使用命令行 `--profile desktop` 时，请先完全退出 DeepSeek Harness Desktop（含系统托盘）再执行安装；或直接在桌面端 **设置 → 插件** 页面填入 `dsh-plugin-mote` 安装。
+
+### 方式二：从 GitHub 安装
+
+```sh
 dsh plugin --profile <your-profile> add github:cnyac/dsh-plugin-mote
 ```
 
-> 桌面版用户注意：使用命令行 `--profile desktop` 时，请先完全退出 DeepSeek Harness Desktop（含系统托盘）再执行安装；或直接在桌面端 **设置 → 插件** 页面填入 `github:cnyac/dsh-plugin-mote` 安装。
-
-### 方式二：从本地目录安装
+### 方式三：从本地目录安装
 
 ```sh
 dsh plugin --profile <your-profile> add ./dsh-plugin-mote
