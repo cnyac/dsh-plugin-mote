@@ -1,0 +1,14 @@
+# dsh-plugin-mote bundle layer.
+# Mounted automatically when installed via:
+#   dsh plugin --profile <name> add ./dsh-plugin-mote
+#
+# Override any option in your profile's cordis.patch.yml using the same id:
+#   - id: dsh-mote
+#     config:
+#       homeDir: "~/.mote-dsh"
+#       bodyInPrompt: 4000
+#       learnAfter: 8
+#       autoGit: true
+- insert:
+    - id: dsh-mote
+      name: dsh-plugin-mote

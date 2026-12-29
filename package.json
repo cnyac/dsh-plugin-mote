@@ -1,0 +1,53 @@
+{
+  "name": "dsh-plugin-mote",
+  "version": "0.1.0",
+  "description": "Mote-style minimal self-improving memory and skills plugin for DeepSeek Harness: plain Markdown + Git home, frozen per-session prompt, on-demand recall, and learn_after reflection.",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "bin": {
+    "dsh-mote": "bin/dsh-mote.mjs"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "lib/**",
+    "templates/**",
+    "bin/**",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18",
+    "dsh": ">=0.2.0-0 <1.0.0"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "plugin",
+    "mote",
+    "memory",
+    "skills",
+    "self-improvement"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cnyac/dsh-plugin-mote.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cnyac/dsh-plugin-mote/issues"
+  },
+  "homepage": "https://github.com/cnyac/dsh-plugin-mote#readme"
+}
